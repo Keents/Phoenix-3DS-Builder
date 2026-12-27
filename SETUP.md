@@ -1,10 +1,10 @@
-# Phoenix 3DS Builder · V24 Beta 1 · English
+# Phoenix 3DS Builder · V24 Beta 2 · English
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
 **First installation** — Extract the entire Windows ZIP into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See **Before you build** for tools.
 
-**Upgrading from V23 Beta 2** — Open **Update Center → Beta → Check GitHub** and review the V24 update. If you have the signed offline ZIP, use **Open offline update…** instead. After installation, open the new builder. Smart rebuild accepts compatible completed standard V23 outputs. The first upgrade refreshes the compiler cache. Use a fresh output if prompted or when changing games or packs.
+**Upgrading from V23 Beta 2 or V24 Beta 1** — Choose **Update Center → Beta → Check GitHub → Download & install…**. After installation, click **Open folder** in Update Center and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 2**. The first upgrade from V23 refreshes the compiler cache when you rebuild for R5. If you already use V24 Beta 1, the engine and game profiles are unchanged. You can skip the game rebuild and SD card update.
 
 ## Update Center
 
@@ -14,8 +14,9 @@ The release number identifies a combination of the Windows builder, Phoenix engi
 2. Select **Stable**, **Beta** or **Experimental**. Click **Check GitHub** to request signed release information from the Keents/Phoenix-3DS-Builder GitHub release for that channel. If it is private or unpublished, ask for a signed offline update. No token, console data or game files are sent.
 3. For an offline update, choose the correct channel and click **Open offline update…**. Select the complete Phoenix offline update ZIP without extracting it. The full Windows builder ZIP is for a fresh installation.
 4. Review changes and confirm **Download & install…** or **Install update…**. V24 tries a smaller block patch for changed components when available. It verifies all resulting files against the signed inventory and falls back to full verified components if needed. V23 and offline installs use full changed components.
-5. To apply a performance patch in one step, select the game, pack and output in the main window first. When a signed update changes the engine, choose **Install performance patch & rebuild**. Confirm to install beside the old builder and immediately run the new engine against those PC inputs. The current window keeps its original interface. Restart from the new folder to use an updated interface.
-6. **Versions** lists signed sibling installations and checks the selected folder before launch. Keep only the extracted release files there. Choose the entire compatible release. Switching versions leaves previous outputs and cards in place. Experimental is an opt-in channel. Use a separate output for untested changes.
+5. From V24 Beta 2 onward, click **Restart & Launch New Version** after installing an update. Phoenix verifies the files again and waits for the new builder window before closing the old one. Reselect your inputs there. If you close Update Center, reopen it to find the update on the same channel. **Open folder** is still available.
+6. To install an engine update and rebuild in one step, select the game, pack and output in the main window first. Choose **Install performance patch & rebuild** when the update changes the engine. The current window runs the new engine with your inputs. Reopen **Update Center** after the build to switch to the new window.
+7. **Versions** lists signed sibling installations and checks the selected folder before launch. Keep only the extracted release files there. Choose the entire compatible release. Switching versions leaves previous outputs and cards in place. Experimental is an opt-in channel. Use a separate output for untested changes.
 
 **Return to a previous release** — Keep the two builder folders side by side with their original names. From the newer one choose **Restore previous version…**. After verification open the previous folder and start its executable. You can also start the previous builder directly. This switches the PC tools only. If the card has already changed, use your own backups.
 
