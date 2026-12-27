@@ -1,12 +1,12 @@
-# Phoenix 3DS Builder · V24 Beta 3 · English
+# Phoenix 3DS Builder · V24 Beta 4 · English
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
-**First installation** — Extract the entire [V24 Beta 3 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.3-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
+**First installation** — Extract the entire [V24 Beta 4 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.4-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
 
-**Upgrading to V24 Beta 3** — Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 3**. Rebuild if you are upgrading from V23 and want engine R5. Existing V24 builds need no changes.
+**Upgrading to V24 Beta 4** — Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2 or 3, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 4**. Rebuild if you are upgrading from V23 and want engine R5. Existing V24 builds need no changes.
 
-**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 3, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
+**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 4, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
 
 ## Discord channels
 
@@ -58,7 +58,7 @@ Install these tools on your PC before your first build. If you already have a co
 | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) | Use the **Windows installer (64-bit)** if you need to install Python. Phoenix accepts Python 3.14 or newer. Enabling **Add python.exe to PATH** is optional for the builder. |
 | [LLVM 23.1.3](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.3) | Under **Assets**, choose `LLVM-23.1.3-win64.msi`. Keep the default install location so Phoenix can find `clang++.exe`. Phoenix requires LLVM 23. |
 | [devkitPro](https://devkitpro.org/wiki/Getting_Started) | Use the graphical installer and select **3DS Development** (`3ds-dev`). This provides devkitARM, libctru, citro3d and the 3DS tools. |
-| [WiiCompiled for PC 0.2.36](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36) | Under **Assets**, run `WiiCompiled-Setup.exe` and finish setup. V24 Beta 3 requires version **0.2.36**. |
+| [WiiCompiled for PC 0.2.36](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36) | Under **Assets**, run `WiiCompiled-Setup.exe` and finish setup. V24 Beta 4 requires version **0.2.36**. |
 
 Close and reopen **WiiCompiler ARM 11.exe** after installing the tools. In **System requirements**, click **Recheck**.
 
@@ -66,7 +66,8 @@ If a tool is still missing, check its installation folder.
 
 - **LLVM** — Phoenix looks for `clang++.exe` in `C:\Program Files\LLVM\bin` first, then on `PATH`.
 - **devkitPro** — For a custom location, set `DEVKITPRO` to the folder containing `devkitARM`, `libctru` and `tools`.
-- **WiiCompiled** — The default folder is `%APPDATA%\CT-MKWII\Recomp\Install`. For a custom location, set `WIICOMPILED_HOME` to the folder containing both `Toolkit` and `BuildWorkspace`.
+- **WiiCompiled on another drive** — Phoenix checks WheelWizard’s configured data folder, the default `%APPDATA%\CT-MKWII\Recomp\Install` location and registered standalone installations. You can keep Phoenix and WiiCompiled on separate local drives. If the check fails, click **Choose WiiCompiled…** and select your WheelWizard data folder or the `Recomp\Install` folder containing both `Toolkit` and `BuildWorkspace`. Select the folder itself. The optional `WIICOMPILED_HOME` variable still works.
+- **More than one copy?** Automatic detection skips incomplete copies and incompatible versions. Hover over the detected drive letter to see the path. Phoenix remembers a working selection for this Windows account. If it disappears, click **Recheck** to search again. If a translator, project file or DSP check fails, repair WiiCompiled 0.2.36 or select a complete installation.
 
 Keep your game files, console keys, NAND dumps, saves and generated builds private. If you need help, share the name of the failed check in [our Discord](https://discord.gg/9aMBkVS5aq) and remove personal paths from any screenshots.
 
