@@ -2,7 +2,7 @@
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
-**First installation** — Extract the entire Windows ZIP into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See **Before you build** for tools.
+**First installation** — Extract the entire [V24 Beta 2 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.2-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
 
 **Upgrading from V23 Beta 2 or V24 Beta 1** — Choose **Update Center → Beta → Check GitHub → Download & install…**. After installation, click **Open folder** in Update Center and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 2**. The first upgrade from V23 refreshes the compiler cache when you rebuild for R5. If you already use V24 Beta 1, the engine and game profiles are unchanged. You can skip the game rebuild and SD card update.
 
@@ -30,14 +30,35 @@ The standard builder includes R5. It checks vertex data and skips redundant grap
 
 | Requirement | What to provide |
 |---|---|
-| Console | New Nintendo 3DS, New Nintendo 3DS XL or New Nintendo 2DS XL with Luma3DS. Earlier models are unsupported. |
+| Console | New Nintendo 3DS, New Nintendo 3DS XL or New Nintendo 2DS XL with [Luma3DS](https://github.com/LumaTeam/Luma3DS/releases/latest). Earlier models are unsupported. |
 | Windows PC | Windows 10 or 11, 64-bit, 8 GB RAM and at least 10 GB of free space on the output drive. |
-| Build tools | Python 3.14 or newer, LLVM 23, devkitPro with the `3ds-dev` package and WiiCompiled 0.2.36 for PC. |
+| Build tools | Install the [four Windows tools](#windows-tool-downloads) below. |
 | Game | An unmodified PAL disc image in ISO, WBFS, CISO, GCZ, RVZ or WIA format, or an extracted game folder. |
-| Mod | The `RetroRewind6` folder for 6.14.3, including the original `Binaries/Code.pul`. |
+| Mod | Extract [Retro Rewind 6.14.3 (full ZIP, 2.06 GB)](https://cdn.update.rwfc.net/RetroRewind/zip/6.14.3-full.zip). Select the `RetroRewind6` folder containing `Binaries/Code.pul`. An update patch alone is incomplete. |
 | Console files | RVZ, WIA and extracted folders work without a key file. For encrypted discs, select your own `keys.bin` or `otp.bin`. |
 
 Other disc regions and games can be identified. Only the PAL version with this mod pack has a complete build profile. The window checks your game revision, the mod version, the mod binary and your installed tools before enabling **Build**.
+
+### Windows tool downloads
+
+Install these tools on your PC before your first build. If you already have a compatible version, keep it.
+
+| Tool | What to choose on 64-bit Windows |
+| --- | --- |
+| [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) | Choose **Windows installer (64-bit)** and enable **Add python.exe to PATH**. Phoenix requires Python 3.14 or newer. |
+| [LLVM 23.1.3](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.3) | Under **Assets**, choose `LLVM-23.1.3-win64.msi`. Keep the default install location so Phoenix can find `clang++.exe`. Phoenix requires LLVM 23. |
+| [devkitPro](https://devkitpro.org/wiki/Getting_Started) | Use the graphical installer and select **3DS Development** (`3ds-dev`). This provides devkitARM, libctru, citro3d and the 3DS tools. |
+| [WiiCompiled for PC 0.2.36](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36) | Under **Assets**, run `WiiCompiled-Setup.exe` and finish setup. V24 Beta 2 requires version **0.2.36**. |
+
+Close and reopen **WiiCompiler ARM 11.exe** after installing the tools. In **System requirements**, click **Recheck**.
+
+If a tool is still missing, check its installation folder.
+
+- **LLVM** — Phoenix looks for `clang++.exe` in `C:\Program Files\LLVM\bin` first, then on `PATH`.
+- **devkitPro** — For a custom location, set `DEVKITPRO` to the folder containing `devkitARM`, `libctru` and `tools`.
+- **WiiCompiled** — The default folder is `%APPDATA%\CT-MKWII\Recomp\Install`. For a custom location, set `WIICOMPILED_HOME` to the folder containing both `Toolkit` and `BuildWorkspace`.
+
+Keep your game files, console keys, NAND dumps, saves and generated builds private. If you need help, share the name of the failed check in [our Discord](https://discord.gg/9aMBkVS5aq) and remove personal paths from any screenshots.
 
 ## Build on your PC
 

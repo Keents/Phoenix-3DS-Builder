@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.2-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="SETUP.md#windows-tool-downloads">Tool downloads</a> &nbsp; · &nbsp;
   <a href="SETUP.md">Setup guide</a> &nbsp; · &nbsp;
   <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta">Release notes</a> &nbsp; · &nbsp;
   <a href="https://discord.gg/9aMBkVS5aq">Join our Discord</a>
@@ -17,13 +18,15 @@ Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario K
 
 ## What you need
 
+For your first build, follow the [Windows setup checklist](SETUP.md#before-you-build). If you’ve joined our Discord, you can also find these links in [#downloads](https://discord.com/channels/1586545971733598364/1586772258830163998).
+
 | Component | Requirement |
 | --- | --- |
-| Handheld | New Nintendo 3DS, New Nintendo 3DS XL or New Nintendo 2DS XL with Luma3DS |
+| Handheld | New Nintendo 3DS, New Nintendo 3DS XL or New Nintendo 2DS XL with [Luma3DS](https://github.com/LumaTeam/Luma3DS/releases/latest) |
 | Game | Original PAL Mario Kart Wii (RMCP01) |
-| Mod | Retro Rewind 6.14.3 |
+| Mod | [Retro Rewind 6.14.3 (full ZIP, 2.06 GB)](https://cdn.update.rwfc.net/RetroRewind/zip/6.14.3-full.zip) · Extract the `RetroRewind6` folder |
 | PC | Windows 10 or 11, 64-bit, 8 GB RAM and at least 10 GB free on the output drive |
-| Build tools | Python 3.14+, LLVM 23, devkitPro with 3ds-dev, WiiCompiled 0.2.36 for PC |
+| Build tools | [Python 3.14+](https://www.python.org/downloads/release/python-31411/), [LLVM 23](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.3), [devkitPro](https://devkitpro.org/wiki/Getting_Started) with `3ds-dev`, [WiiCompiled 0.2.36 for PC](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36) |
 
 ## First build
 
