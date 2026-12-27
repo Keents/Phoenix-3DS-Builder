@@ -1,12 +1,12 @@
-# Phoenix 3DS Builder · V24 Beta 4 · English
+# Phoenix 3DS Builder · V24 Beta 5 · English
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
-**First installation** — Extract the entire [V24 Beta 4 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.4-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
+**First installation** — Extract the entire [V24 Beta 5 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.5-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
 
-**Upgrading to V24 Beta 4** — Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2 or 3, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 4**. Rebuild if you are upgrading from V23 and want engine R5. Existing V24 builds need no changes.
+**Upgrading to V24 Beta 5** — Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2, 3 or 4, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 5**. Rebuild if you are upgrading from V23 and want engine R5. This release updates the Windows builder to **24.0.4**. Existing V24 games and SD cards need no changes.
 
-**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 4, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
+**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 5, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
 
 ## Discord channels
 
@@ -22,7 +22,7 @@ The release number identifies a combination of the Windows builder, Phoenix engi
 
 1. Click **Update Center**. The first screen checks your local installation without contacting GitHub. Keep all original builder files together and unmodified.
 2. Select **Stable**, **Beta** or **Experimental**. Click **Check GitHub** to request signed release information from the Keents/Phoenix-3DS-Builder GitHub release for that channel. If it is private or unpublished, ask for a signed offline update. No token, console data or game files are sent.
-3. For an offline update, choose the correct channel and click **Open offline update…**. Select the complete Phoenix offline update ZIP without extracting it. The full Windows builder ZIP is for a fresh installation.
+3. For an offline update, choose the correct channel and click **Open offline update…**. Select the [signed V24 Beta 5 offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.5.zip) without extracting it. The full Windows builder ZIP is for a fresh installation.
 4. Review changes and confirm **Download & install…** or **Install update…**. V24 tries a smaller block patch for changed components when available. It verifies all resulting files against the signed inventory and falls back to full verified components if needed. V23 and offline installs use full changed components.
 5. From V24 Beta 2 onward, click **Restart & Launch New Version** after installing an update. Phoenix verifies the files again and waits for the new builder window before closing the old one. Reselect your inputs there. If you close Update Center, reopen it to find the update on the same channel. **Open folder** is still available.
 6. To install an engine update and rebuild in one step, select the game, pack and output in the main window first. Choose **Install performance patch & rebuild** when the update changes the engine. The current window runs the new engine with your inputs. Reopen **Update Center** after the build to switch to the new window.
@@ -58,7 +58,7 @@ Install these tools on your PC before your first build. If you already have a co
 | [Python 3.14.11](https://www.python.org/downloads/release/python-31411/) | Use the **Windows installer (64-bit)** if you need to install Python. Phoenix accepts Python 3.14 or newer. Enabling **Add python.exe to PATH** is optional for the builder. |
 | [LLVM 23.1.3](https://github.com/llvm/llvm-project/releases/tag/llvmorg-23.1.3) | Under **Assets**, choose `LLVM-23.1.3-win64.msi`. Keep the default install location so Phoenix can find `clang++.exe`. Phoenix requires LLVM 23. |
 | [devkitPro](https://devkitpro.org/wiki/Getting_Started) | Use the graphical installer and select **3DS Development** (`3ds-dev`). This provides devkitARM, libctru, citro3d and the 3DS tools. |
-| [WiiCompiled for PC 0.2.36](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36) | Under **Assets**, run `WiiCompiled-Setup.exe` and finish setup. V24 Beta 4 requires version **0.2.36**. |
+| [WiiCompiled for PC 0.9.15](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.9.15) | For a new installation, open **Assets**, download `WiiCompiled-Setup.exe` and finish setup. If you already have **0.9.15**, **0.9.14** or **0.2.36**, keep it. See [R5 compatibility](#r5-compatibility) for the first build with 0.9.14 or 0.9.15. |
 
 Close and reopen **WiiCompiler ARM 11.exe** after installing the tools. In **System requirements**, click **Recheck**.
 
@@ -67,9 +67,20 @@ If a tool is still missing, check its installation folder.
 - **LLVM** — Phoenix looks for `clang++.exe` in `C:\Program Files\LLVM\bin` first, then on `PATH`.
 - **devkitPro** — For a custom location, set `DEVKITPRO` to the folder containing `devkitARM`, `libctru` and `tools`.
 - **WiiCompiled on another drive** — Phoenix checks WheelWizard’s configured data folder, the default `%APPDATA%\CT-MKWII\Recomp\Install` location and registered standalone installations. You can keep Phoenix and WiiCompiled on separate local drives. If the check fails, click **Choose WiiCompiled…** and select your WheelWizard data folder or the `Recomp\Install` folder containing both `Toolkit` and `BuildWorkspace`. Select the folder itself. The optional `WIICOMPILED_HOME` variable still works.
-- **More than one copy?** Automatic detection skips incomplete copies and incompatible versions. Hover over the detected drive letter to see the path. Phoenix remembers a working selection for this Windows account. If it disappears, click **Recheck** to search again. If a translator, project file or DSP check fails, repair WiiCompiled 0.2.36 or select a complete installation.
+- **More than one copy?** Automatic detection skips incomplete copies and incompatible versions. Hover over the detected drive letter to see the path. Phoenix remembers a working selection for this Windows account. If it disappears, click **Recheck** to search again. If a translator, project file or DSP check fails, repair your installed version or select a complete, supported installation.
 
 Keep your game files, console keys, NAND dumps, saves and generated builds private. If you need help, share the name of the failed check in [our Discord](https://discord.gg/9aMBkVS5aq) and remove personal paths from any screenshots.
+
+### R5 compatibility
+
+**Keep WiiCompiled 0.9.14 or 0.9.15 installed.** If an older Phoenix builder asks you to switch to 0.2.36, update Phoenix and check for **Kit V24 Beta 5**. Select your WiiCompiled installation and click **Recheck**. You should see **R5 compatibility**. If you already use WiiCompiled 0.2.36, skip to [Build on your PC](#build-on-your-pc).
+
+Engine R5 uses the translator and some source files from WiiCompiled 0.2.36 alongside your installed files. When you click **Build** for the first time, choose one of these options.
+
+- **Download** fetches the official WiiCompiled 0.2.36 Windows setup from GitHub (386 MB).
+- **Choose setup…** lets you build offline with a copy of [WiiCompiled-Setup.exe from the 0.2.36 release](https://github.com/patchzyy/Wiicompiled/releases/tag/v0.2.36). Select the file in Phoenix and leave the installer closed. The Phoenix offline update ZIP is separate and contains no WiiCompiled setup file.
+
+Phoenix verifies the setup file’s SHA-256 checksum and reads the required files without running the installer. It stores a 39 MB cache in `%LOCALAPPDATA%\Phoenix 3DS Builder`. Future builds can use that cache offline. Your installed copy and WheelWizard settings stay unchanged.
 
 ## Build on your PC
 
@@ -77,7 +88,8 @@ Keep your game files, console keys, NAND dumps, saves and generated builds priva
 2. Open **WiiCompiler ARM 11.exe**. Under **Wii disc image or extracted game folder**, choose **File…** or **Folder…**.
 3. Under **Wii or vWii console files**, add console keys if needed. To import Miis and a save, select your own Wii `nand.bin` or vWii `slccmpt.bin` and the matching keys. Skip the import to use the Miis from your 3DS.
 4. Select **RetroRewind6** or its parent folder. Choose a dedicated **Output folder** on a local drive. Keep this folder separate from the input files.
-5. Check **System requirements**. After fixing a missing file or freeing up space, click **Recheck** to refresh the results. Click **Build**, then **Open folder** once the build finishes.
+5. Check **System requirements**. After fixing a missing file or freeing up space, click **Recheck** to refresh the results. Click **Build** and follow the [R5 compatibility prompt](#r5-compatibility) if it appears.
+6. Wait for **Build complete**, then click **Open folder**.
 
 Keep `phoenix-build.json`, `phoenix-complete.json`, `SD-Card` and `work` together. Smart rebuild checks content, dependencies, compiler and previously generated objects. Compatible patches can reuse work even when the builder moves. An interrupted build must finish before an SD update. Choose an empty output for a different game or pack. Keep the output off the SD card and separate from any V22 installation.
 
@@ -122,6 +134,8 @@ This check covers the launcher on your PC. It does not test the console, the SD 
 ## Command line
 
 Run these commands from the extracted kit folder. Each command prints JSON records. Use `--help` for the full list of options.
+
+For the first `build` with WiiCompiled 0.9.14 or 0.9.15, append `--download-r5` for a one-time download or `--r5-setup "D:\Downloads\WiiCompiled-Setup.exe"` to use the official 0.2.36 setup file offline. Once Phoenix has verified and cached the files, you can omit that option. To select a specific installation, add `--wiicompiled "D:\WheelWizard Data\Recomp\Install"` to `check` or `build`.
 
 ```powershell
 python -B -m wiicompiler check
