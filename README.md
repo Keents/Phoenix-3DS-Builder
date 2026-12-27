@@ -1,6 +1,6 @@
 # Phoenix 3DS Builder
 
-**[Download the Windows builder · V23 Beta 2](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-23.0.0-beta.2-English.zip)**   [Release notes](https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta)   [Setup guide](SETUP.md)
+**[Download the Windows builder · V23 Beta 2](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-23.0.0-beta.2-English.zip)**   [Release notes](https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta)   [Setup guide](SETUP.md)   [Join our Discord](https://discord.gg/9aMBkVS5aq)
 
 Phoenix builds a New Nintendo 3DS application on your Windows PC from your own **Mario Kart Wii** disc and **Retro Rewind** files. This repository distributes the English builder and its signed updates. The full Windows ZIP includes the application, the source kit and the setup guide.
 
