@@ -6,6 +6,14 @@ Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01
 
 **Upgrading from V23 Beta 2 or V24 Beta 1** — Choose **Update Center → Beta → Check GitHub → Download & install…**. After installation, click **Open folder** in Update Center and run **WiiCompiler ARM 11.exe** in the new folder. Look for **Kit V24 Beta 2**. The first upgrade from V23 refreshes the compiler cache when you rebuild for R5. If you already use V24 Beta 1, the engine and game profiles are unchanged. You can skip the game rebuild and SD card update.
 
+## Discord channels
+
+If you’re new to the server, [join Project Phoenix on Discord](https://discord.gg/9aMBkVS5aq) before opening these links.
+
+- [#faq](https://discord.com/channels/1586545971733598364/1586551898390003846) — Check system requirements and troubleshoot common build problems.
+- [#downloads](https://discord.com/channels/1586545971733598364/1586772258830163998) — Get the Windows builder, required tools and setup guide.
+- [#releases](https://discord.com/channels/1586545971733598364/1586546497288405202) — Read the latest release notes and find out how to update.
+
 ## Update Center
 
 The release number identifies a combination of the Windows builder, Phoenix engine and supported Retro Rewind packs. A new combination can reuse the same Windows application. The installed release notes list changes. This beta starts on the **Beta** channel.

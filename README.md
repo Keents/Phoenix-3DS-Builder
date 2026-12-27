@@ -16,9 +16,15 @@
 
 Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files. V24 Beta 2 adds **Restart & Launch New Version** to Update Center. If you already built your game with V24 Beta 1, you can leave your build and SD card as they are.
 
+## Discord channels
+
+- [#faq](https://discord.com/channels/1586545971733598364/1586551898390003846) — Check system requirements and troubleshoot common build problems.
+- [#downloads](https://discord.com/channels/1586545971733598364/1586772258830163998) — Get the Windows builder, required tools and setup guide.
+- [#releases](https://discord.com/channels/1586545971733598364/1586546497288405202) — Read the latest release notes and find out how to update.
+
 ## What you need
 
-For your first build, follow the [Windows setup checklist](SETUP.md#before-you-build). If you’ve joined our Discord, you can also find these links in [#downloads](https://discord.com/channels/1586545971733598364/1586772258830163998).
+For your first build, follow the [Windows setup checklist](SETUP.md#before-you-build).
 
 | Component | Requirement |
 | --- | --- |
