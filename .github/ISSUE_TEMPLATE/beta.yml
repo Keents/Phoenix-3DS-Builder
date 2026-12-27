@@ -1,0 +1,48 @@
+name: Beta feedback
+description: Report a builder, update or gameplay issue
+title: "[Beta] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not post console identifiers, keys, NAND dumps, friend codes, saves, private paths, game files or generated builds.
+  - type: input
+    id: version
+    attributes:
+      label: Phoenix release and Retro Rewind version
+      placeholder: 23.0.0-beta.2, 6.14.3
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Windows builder
+        - Update Center
+        - Starting Phoenix
+        - Menus or driver selection
+        - Race
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Hardware model or Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For a race, include mode, track, driver count and costume if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results
+      description: Include the exact error code or message if available. Remove personal data.
+    validations:
+      required: true
