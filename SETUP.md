@@ -1,71 +1,29 @@
-# WiiCompiler ARM 11 · V23 Beta 2 · English
+# Phoenix 3DS Builder · V24 Beta 1 · English
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
-**First installation** — Extract the full Windows ZIP into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Use an empty PC output folder for your first V23 build. Keep your previous builder, game output and saves. If you have the local V23 preview, use the full public ZIP once to switch update sources. See **Before you build** below for tools.
+**First installation** — Extract the entire Windows ZIP into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See **Before you build** for tools.
+
+**Upgrading from V23 Beta 2** — Open **Update Center → Beta → Check GitHub** and review the V24 update. If you have the signed offline ZIP, use **Open offline update…** instead. After installation, open the new builder. Smart rebuild accepts compatible completed standard V23 outputs. The first upgrade refreshes the compiler cache. Use a fresh output if prompted or when changing games or packs.
 
 ## Update Center
 
-The release number identifies one tested combination of the Windows builder, Phoenix engine and supported Retro Rewind packs. A new combination can reuse the same Windows application. The installed release notes list changes. This beta starts on the **Beta** channel.
+The release number identifies a combination of the Windows builder, Phoenix engine and supported Retro Rewind packs. A new combination can reuse the same Windows application. The installed release notes list changes. This beta starts on the **Beta** channel.
 
 1. Click **Update Center**. The first screen checks your local installation without contacting GitHub. Keep all original builder files together and unmodified.
 2. Select **Stable**, **Beta** or **Experimental**. Click **Check GitHub** to request signed release information from the Keents/Phoenix-3DS-Builder GitHub release for that channel. If it is private or unpublished, ask for a signed offline update. No token, console data or game files are sent.
 3. For an offline update, choose the correct channel and click **Open offline update…**. Select the complete Phoenix offline update ZIP without extracting it. The full Windows builder ZIP is for a fresh installation.
-4. Review the version, components, supported packs and release notes. Confirm **Download & install…** or **Install update…**. GitHub downloads only changed components. The program checks the signature and file hashes before completing a new folder next to this builder.
-5. Click **Open folder**, close this builder, then start **WiiCompiler ARM 11.exe** in the new folder. Both versions remain available. No game output, console files or SD card are updated by this operation.
-6. Build again from your own game and supported mod pack to get engine fixes. Use a fresh output when prompted. Keep your old output for comparison. Back up the entire SD card and saves before transferring files.
+4. Review changes and confirm **Download & install…** or **Install update…**. V24 tries a smaller block patch for changed components when available. It verifies all resulting files against the signed inventory and falls back to full verified components if needed. V23 and offline installs use full changed components.
+5. To apply a performance patch in one step, select the game, pack and output in the main window first. When a signed update changes the engine, choose **Install performance patch & rebuild**. Confirm to install beside the old builder and immediately run the new engine against those PC inputs. The current window keeps its original interface. Restart from the new folder to use an updated interface.
+6. **Versions** lists signed sibling installations and checks the selected folder before launch. Keep only the extracted release files there. Choose the entire compatible release. Switching versions leaves previous outputs and cards in place. Experimental is an opt-in channel. Use a separate output for untested changes.
 
-**Return to a previous release** — Keep the two builder folders side by side with their original names. From the newer one choose **Restore previous version…**. After verification open the previous folder and start its executable. You can also start the previous builder directly. This switches the PC tools only. If the card has already changed, use your own backups. **Restore standard…** is a different operation for a private C76IP launcher.
+**Return to a previous release** — Keep the two builder folders side by side with their original names. From the newer one choose **Restore previous version…**. After verification open the previous folder and start its executable. You can also start the previous builder directly. This switches the PC tools only. If the card has already changed, use your own backups.
 
-A new Retro Rewind folder needs an approved profile matching both its version and its original Code.pul. Changes to the game code may need a new engine or translator. An update does not supply the mod pack. Do not edit the profile or replace individual files inside the kit.
+A new Retro Rewind pack needs a matching signed profile. Updates never include a game or mod pack. Keep the files in the extracted kit together.
 
-## Engine R4
+## Engine R5
 
-**Build** compiles the R4 stream helper and graphics comparisons directly from source. You need your own game and mod files. No separate launcher is required for these changes.
-
-The stream helper keeps the first fourteen 16 KiB blocks of an eligible course stream for later reuse. It falls back to the original read path when the data is unavailable. The extra buffer reserves 224 KiB plus a small amount of tracking state. The render thread compares the same raster and pixel bytes in aligned groups on supported layouts. Other layouts keep the existing comparison.
-
-The V23 standard kit retains the V22 scheduler, vertex checks and game-specific lookup tables. It does not regenerate the C76IP scene worker, recorder branch, layout-specific prefetch tables or full rendering pipeline. Use the optional launcher switch below if you already have the exact C76IP binary. No frame rate is guaranteed.
-
-The earlier R3 change reduces waiting during some function lookups in the generated game. It keeps the same address checks and fallback. This update requires no firmware change. Its effect on frame rate has yet to be measured on a New 3DS.
-
-The kit still checks for a contiguous block of memory before keeping an optional texture copy larger than 1 MiB. If the check fails, the game can still display the texture. It may have to convert it again later. This check targets memory pressure in menus.
-
-The kit retains R1's faster calculation for eligible square roots and the scheduler check for the main game thread's next wake-up time. The standard calculation handles values outside the optimized range. This kit has its own version number and does not include the experimental race worker from C51HP.
-
-## Optional private C76IP launcher
-
-The **Build** button compiles the standard **R4** runtime from your own files. The separate **Use C76IP…** button accepts an existing **New 3DS Phoenix R** binary for a completed PC output. The kit contains a release fingerprint only. It cannot compile C76IP from this kit or obtain a launcher for you.
-
-1. Finish a standard PAL build with Retro Rewind 6.14.3 and wait for **Build complete**. For an existing build, choose the PC output folder that holds both **work** and **SD-Card**. Keep the folder private, outside cloud sync. Close any other builder using it.
-2. Click **Use C76IP…** and choose your separately supplied C76IP .3dsx on a fixed PC drive. Check the destination and fingerprint. Choose **Yes** to switch, or **No** to leave your files unchanged.
-3. Wait for verification. The log shows the new SHA-256 and a unique backup in **work**. Only the launcher's copy in the PC card folder changes. Previous backups, saves, settings and the original linked launcher stay in place. The tool makes no connection to an online service and never installs a file on a physical card.
-4. To go back, select the same PC output and click **Restore standard…**. This uses the original linked launcher and also backs up the active beta. Restore before rebuilding here. You can also build into a different folder.
-
-The beta check compares the private launcher with the release fingerprint in this kit. It also checks the standard link record, staged PAL executable and static module, mod version and binary, audio file length and profile marker. It does not check every asset or establish hardware performance. Only use a trusted, complete kit. A local checksum cannot authenticate its own release. If verification fails after replacement, leave the output on the PC and inspect the backup before proceeding.
-
-The **verify** command checks the standard output. With C76IP active, use **beta** instead. The examples below only inspect the PC output. To authorize a change from the command line, repeat the selected action with **--expect** followed by the current launcher's SHA-256 from the review result. A plain **beta** command without an action never writes a file.
-
-~~~powershell
-python -B -m wiicompiler beta "D:\Builds\PAL"
-python -B -m wiicompiler beta "D:\Builds\PAL" --file "D:\Private\C76IP.3dsx"
-python -B -m wiicompiler beta "D:\Builds\PAL" --restore
-~~~
-
-
-## Check your launcher
-
-This version keeps the verified launcher checks from V22-R3. The window shows **Updated** or **Reused** in the build log, followed by the verified byte count and SHA-256. Before replacing the existing launcher, the builder reads the new copy back and compares it with the original link record. A failed launcher check leaves the previous launcher in place. Other output files can already have changed. Wait for **Build complete** before copying anything.
-
-To check the launcher again, open PowerShell in this kit folder and run the command below. Replace the example with the PC output folder that contains both work and SD-Card.
-
-~~~powershell
-python -B -m wiicompiler verify "D:\Builds\PAL"
-~~~
-
-The command reads three PC files. It compares the final link record, the linked launcher and the copy in the output folder. It works with an existing R3 build, including the previous folder name where applicable. If the check fails, rebuild in the same PC output folder. Keep the work folder if you want to run this check again.
-
-This check covers the launcher on your PC. It does not test the console, the SD card, a mod pack or a save, and it cannot authenticate a build record that someone has changed.
+The standard builder includes R5. It checks vertex data and skips redundant graphics commands where the renderer can verify the same state. Rebuild on your PC to apply engine updates, then follow [Updating an existing SD card](#updating-an-existing-sd-card). Actual frame rates vary by scene and device.
 
 ## Before you build
 
@@ -88,7 +46,7 @@ Other disc regions and games can be identified. Only the PAL version with this m
 4. Select **RetroRewind6** or its parent folder. Choose a dedicated **Output folder** on a local drive. Keep this folder separate from the input files.
 5. Check **System requirements**. After fixing a missing file or freeing up space, click **Recheck** to refresh the results. Click **Build**, then **Open folder** once the build finishes.
 
-Keep the output record `phoenix-build.json` alongside `SD-Card` and `work`. The card folder holds the files for your console. The work folder holds intermediate files. You can resume an interrupted build or repeat it with matching inputs. If the game, profile, pack code or build sources change, choose a new empty local PC folder. Never point the output at an SD card or an old V22 installation.
+Keep `phoenix-build.json`, `phoenix-complete.json`, `SD-Card` and `work` together. Smart rebuild checks content, dependencies, compiler and previously generated objects. Compatible patches can reuse work even when the builder moves. An interrupted build must finish before an SD update. Choose an empty output for a different game or pack. Keep the output off the SD card and separate from any V22 installation.
 
 ### If the audio check fails
 
@@ -107,15 +65,38 @@ The game starts offline. To change the in-game language after the title screen, 
 
 Retro Rewind keeps a separate save on the Wii SD card. If needed, back up your saves first and copy the `RetroWFC` folder from `riivolution/save/` to `3ds/wiicompiled-arm11/private-profile/NAND/riivolution-sd/riivolution/save/`. Keep the finished card folder private. It contains game files and may contain your personal saves. The builder does not copy your console keys to the card.
 
+## Updating an existing SD card
+
+1. Back up the whole card first. Use an existing Phoenix installation on a healthy removable FAT32 card. Windows must confirm its health. For first-time setup follow [Set up your console](#set-up-your-console).
+2. Select **SD card**. Choose the PC output containing `work` and `SD-Card`, then the correct removable drive. **Performance only** updates just `boot.3dsx` after checking the matching game, pack, audio and bundle index. Use **Update changed installation files** for a full comparison, including updated assets. This can take several minutes.
+3. Use **Preview changes**. Check the drive, file count and backup size before applying. Phoenix makes a verified private backup under `SD-Backups` in your PC output. It includes the existing boot file, affected files and recognized Phoenix saves. It leaves live saves, settings and console keys alone. Never share the backup.
+4. Keep the card connected until verification finishes. On error, stop using the card and keep the PC backup. **Restore from a PC backup** accepts the matching backup folder and same volume. It restores installation files, leaves live saves in place and may remove unchanged files added by that update. It refuses to overwrite a later conflicting change.
+
+## Check your launcher
+
+This version keeps the verified launcher checks from V22-R3. The window shows **Updated** or **Reused** in the build log, followed by the verified byte count and SHA-256. Before replacing the existing launcher, the builder reads the new copy back and compares it with the original link record. A failed launcher check leaves the previous launcher in place. Other output files can already have changed. Wait for **Build complete** before copying anything.
+
+To check the launcher again, open PowerShell in this kit folder and run the command below. Replace the example with the PC output folder that contains both work and SD-Card.
+
+~~~powershell
+python -B -m wiicompiler verify "D:\Builds\PAL"
+~~~
+
+The command reads three PC files. It compares the final link record, the linked launcher and the copy in the output folder. It works with an existing R3 build, including the previous folder name where applicable. If the check fails, rebuild in the same PC output folder. Keep the work folder if you want to run this check again.
+
+This check covers the launcher on your PC. It does not test the console, the SD card, a mod pack or a save, and it cannot authenticate a build record that someone has changed.
+
 ## Command line
 
 Run these commands from the extracted kit folder. Each command prints JSON records. Use `--help` for the full list of options.
 
 ```powershell
-python -m wiicompiler check
-python -m wiicompiler look "D:\Games\My disc.rvz"
-python -m wiicompiler pack "D:\Mods\RetroRewind6"
-python -m wiicompiler build "D:\Games\My disc.rvz" --out "D:\Builds\PAL" --retro-rewind "D:\Mods\RetroRewind6" --jobs 4
+python -B -m wiicompiler check
+python -B -m wiicompiler look "D:\Games\My disc.rvz"
+python -B -m wiicompiler pack "D:\Mods\RetroRewind6"
+python -B -m wiicompiler build "D:\Games\My disc.rvz" --out "D:\Builds\PAL" --retro-rewind "D:\Mods\RetroRewind6" --jobs 4 --smart
+python -B -m wiicompiler updates versions
+python -B -m wiicompiler sd launcher "D:\Builds\PAL" --card F:\
 ```
 
 ## Development

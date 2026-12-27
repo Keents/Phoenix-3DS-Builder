@@ -1,12 +1,25 @@
 # Phoenix 3DS Builder
 
-**[Download the Windows builder · V23 Beta 2](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-23.0.0-beta.2-English.zip)**   [Release notes](https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta)   [Setup guide](SETUP.md)   [Join our Discord](https://discord.gg/9aMBkVS5aq)
+<p align="center">
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.1-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 1 for Windows (ZIP, 5.4 MiB)" width="500"></a>
+</p>
 
-Phoenix builds a New Nintendo 3DS application on your Windows PC from your own **Mario Kart Wii** disc and **Retro Rewind** files. This repository distributes the English builder and its signed updates. The full Windows ZIP includes the application, the source kit and the setup guide.
+<p align="center">
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.1-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="SETUP.md">Setup guide</a> &nbsp; · &nbsp;
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta">Release notes</a> &nbsp; · &nbsp;
+  <a href="https://discord.gg/9aMBkVS5aq">Join our Discord</a>
+</p>
 
-| Beta 2 support | Required |
+**To start, extract the full ZIP and double-click `WiiCompiler ARM 11.exe`.** If you see a folder called `Phoenix-3DS-Builder-main`, you downloaded the documentation through **Code → Download ZIP**. Use the blue button above for the Windows app.
+
+Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files. V24 Beta 1 includes the R5 engine, Smart Rebuild, signed updates and an SD card updater with verified PC backups.
+
+## What you need
+
+| Component | Requirement |
 | --- | --- |
-| Handheld | New Nintendo 3DS family |
+| Handheld | New Nintendo 3DS, New Nintendo 3DS XL or New Nintendo 2DS XL with Luma3DS |
 | Game | Original PAL Mario Kart Wii (RMCP01) |
 | Mod | Retro Rewind 6.14.3 |
 | PC | Windows 10 or 11, 64-bit, 8 GB RAM and at least 10 GB free on the output drive |
@@ -14,20 +27,19 @@ Phoenix builds a New Nintendo 3DS application on your Windows PC from your own *
 
 ## First build
 
-1. Download **WiiCompiler-ARM11-23.0.0-beta.2-English.zip** above. Use the full ZIP even if you tried V22 or the local V23 preview. The green **Code** button downloads the distribution page and notices.
-2. Extract the entire archive into its own local folder. Run **WiiCompiler ARM 11.exe** and select your game, the original `RetroRewind6` folder and a new empty PC output folder.
-3. Click **Recheck**, then **Build**. The standard R4 engine is included. No separate launcher is needed.
-4. Wait for **Build complete**. Back up your card and saves, then follow [Set up your console](SETUP.md#set-up-your-console). Keep your generated files private.
+1. In the builder, select your original PAL game and the `RetroRewind6` folder. See the [setup guide](SETUP.md#before-you-build) for supported formats and optional console files.
+2. Choose an empty output folder on a local PC drive outside cloud sync. Click **Recheck**, then **Build**.
+3. Wait for **Build complete**. Back up your card and saves, then follow [Set up your console](SETUP.md#set-up-your-console) for the first installation. Keep your generated files private.
 
 ## Updating
 
-Open **Update Center → Beta → Check GitHub**. Review the supported pack and changes before installing. The updater verifies a signed release manifest and downloads only changed components. The **Beta** channel is the first active channel.
+**Already using V23 Beta 2?** Open **Update Center → Beta → Check GitHub** and review the V24 release. You can also download the [signed offline update ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.1.zip) and choose **Open offline update…**. Leave that ZIP compressed.
 
-![V23 Update Center showing the Windows builder, Phoenix engine and supported Retro Rewind pack](docs/update-center.png)
+![V24 Update Center with the R5 engine and Retro Rewind 6.14.3](docs/update-center.png)
 
-If GitHub is unavailable on the target PC, transfer a newer [signed offline update ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-23.0.0-beta.2.zip) and select **Open offline update…** without extracting it. The offline ZIP for this release contains the same version as the full download.
+Open the new builder and rebuild from your own files. Smart Rebuild checks which work it can reuse. **Versions** lets you verify and open a previous installation.
 
-Each update keeps your previous PC installation beside the new one. Open the new executable and rebuild from your own files for engine changes to reach the game. Keep both folders to use **Restore previous version…**. Updates leave your SD card and saves alone.
+For an existing Phoenix installation, open **SD card** to preview a [launcher-only or full update](SETUP.md#updating-an-existing-sd-card). The builder checks the card and backs up affected files and recognized saves to your PC before writing.
 
 ## Beta feedback
 
