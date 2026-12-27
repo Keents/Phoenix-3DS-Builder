@@ -1,11 +1,11 @@
 # Phoenix 3DS Builder
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.2-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 2 for Windows (ZIP, 5.4 MiB)" width="500"></a>
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.3-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 3 for Windows (ZIP, 5.4 MiB)" width="500"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.2-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.3-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
   <a href="SETUP.md#windows-tool-downloads">Tool downloads</a> &nbsp; · &nbsp;
   <a href="SETUP.md">Setup guide</a> &nbsp; · &nbsp;
   <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta">Release notes</a> &nbsp; · &nbsp;
@@ -14,7 +14,9 @@
 
 **To start, extract the full ZIP and double-click `WiiCompiler ARM 11.exe`.** If you see a folder called `Phoenix-3DS-Builder-main`, you downloaded the documentation through **Code → Download ZIP**. Use the blue button above for the Windows app.
 
-Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files. V24 Beta 2 adds **Restart & Launch New Version** to Update Center. If you already built your game with V24 Beta 1, you can leave your build and SD card as they are.
+Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files.
+
+**V24 Beta 3 fixes Python detection on Windows.** Phoenix checks more installation folders, skips older versions and shows the Python version it finds under **System requirements**. If it misses your installation, click **Choose Python…** and select your `python.exe` (3.14 or newer). Phoenix remembers the path for your Windows account.
 
 ## Discord channels
 
@@ -40,15 +42,17 @@ For your first build, follow the [Windows setup checklist](SETUP.md#before-you-b
 2. Choose an empty output folder on a local PC drive outside cloud sync. Click **Recheck**, then **Build**.
 3. Wait for **Build complete**. Back up your card and saves, then follow [Set up your console](SETUP.md#set-up-your-console) for the first installation. Keep your generated files private.
 
-## Updating to V24 Beta 2
+## Updating to V24 Beta 3
 
-1. In V23 Beta 2 or V24 Beta 1, go to **Update Center → Beta → Check GitHub**. Review the release and choose **Download & install…**.
-2. After installation, click **Open folder** in Update Center and run `WiiCompiler ARM 11.exe` there. Check for **Kit V24 Beta 2** in the top right. This is the last manual switch from those versions.
-3. For **future updates** installed from Beta 2, click **Restart & Launch New Version**. Phoenix verifies the files and waits for the new window before closing the old one. Reopen Update Center to find an installed update on the same channel.
+**Is Update Center disabled?** Download the full **Windows ZIP** above and extract it to a new folder. Run `WiiCompiler ARM 11.exe` there. This also works if your old builder cannot find Python.
 
-**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.2.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
+1. If Update Center opens, choose **Beta → Check GitHub → Download & install…**.
+2. In **V24 Beta 2**, click **Restart & Launch New Version**. In **V23 Beta 2** or **V24 Beta 1**, click **Open folder** and run `WiiCompiler ARM 11.exe` in the new folder.
+3. Check for **Kit V24 Beta 3** in the top right. If you already built your game with V24 Beta 1 or 2, you can keep your game build and SD card as they are.
 
-![V24 Beta 2 Update Center showing Windows builder 24.0.1, engine R5 and Retro Rewind 6.14.3](docs/update-center.png)
+**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.3.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
+
+![V24 Beta 3 Update Center showing Windows builder 24.0.2, engine R5 and Retro Rewind 6.14.3](docs/update-center.png)
 
 **Coming from V23?** Rebuild from your own files to use engine R5. Smart rebuild checks which work it can reuse. **Versions** lets you verify and open a previous installation.
 
