@@ -1,16 +1,16 @@
-# Phoenix 3DS Builder · V24 Beta 6 · English
+# Phoenix 3DS Builder · V24 Beta 7 · English
 
 Build a New Nintendo 3DS application from your own **Mario Kart Wii (PAL, RMCP01)** disc and **Retro Rewind 6.14.3**. The builder runs locally on Windows. The kit includes no game image, mod pack, console identity or console keys.
 
-**First installation** — Extract the entire [V24 Beta 6 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.6-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
+**First installation** — Extract the entire [V24 Beta 7 Windows ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.7-English.zip) into its own folder on a fixed local drive. Open **WiiCompiler ARM 11.exe**. Choose an empty output folder on the PC outside cloud sync. Keep your previous builder and saves. See [Before you build](#before-you-build) for tool downloads.
 
-**Upgrading from Beta 5?** Update the Windows builder first, then rebuild your launcher to include Retro WFC. **Open the new Beta 6 `WiiCompiler ARM 11.exe` before building.** If you choose **Install performance patch & rebuild** inside the Beta 5 window, you will miss the new Retro WFC prompt. Updating the PC app alone leaves the launcher on your card unchanged.
+**Upgrading to field23?** Open the new Windows builder, rebuild your launcher and update the SD card. The optimization runs locally on your own PAL RMCP01 revision 0 files. It changes how Phoenix handles race graphics and CPU work. Performance varies by course. Keep a backup of your previous launcher.
 
-1. Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2, 3, 4 or 5, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder.
-2. Check for **Kit V24 Beta 6** (Windows builder **24.0.5**). Select your game, Retro Rewind 6.14.3 and the existing PC output folder. Keep **Smart rebuild** checked. Click **Build** and choose [Retro WFC or offline play](#retro-wfc-on-pal).
+1. Choose **Update Center → Beta → Check GitHub → Download & install…**. In V24 Beta 2, 3, 4, 5 or 6, click **Restart & Launch New Version**. In V23 Beta 2 or V24 Beta 1, click **Open folder** and run **WiiCompiler ARM 11.exe** in the new folder.
+2. Check for **Kit V24 Beta 7** (Windows builder **24.0.6**). Select your game, Retro Rewind 6.14.3 and the existing PC output folder. Keep **Smart rebuild** checked. Click **Build** and choose [Retro WFC or offline play](#retro-wfc-on-pal).
 3. After **Build complete**, use [Performance only · boot.3dsx](#updating-an-existing-sd-card) for a matching installation. Check the [network files](#retro-wfc-on-pal) if you chose online play. Keep your existing 178 MiB launch setup if it already works.
 
-**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 6, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
+**Python installed but Update Center disabled?** Follow the full Windows ZIP instructions above. An older builder needs Python even for offline updates. In Beta 7, check **System requirements** for the detected Python version. If needed, click **Choose Python…** and select the actual `python.exe` from your trusted Python 3.14+ installation. Phoenix remembers that file for your Windows account. You can leave your system PATH unchanged.
 
 ## Discord channels
 
@@ -26,10 +26,10 @@ The release number identifies a combination of the Windows builder, Phoenix engi
 
 1. Click **Update Center**. The first screen checks your local installation without contacting GitHub. Keep all original builder files together and unmodified.
 2. Select **Stable**, **Beta** or **Experimental**. Click **Check GitHub** to request signed release information from the Keents/Phoenix-3DS-Builder GitHub release for that channel. If it is private or unpublished, ask for a signed offline update. No token, console data or game files are sent.
-3. For an offline update, choose the correct channel and click **Open offline update…**. Select the [signed V24 Beta 6 offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.6.zip) without extracting it. The full Windows builder ZIP is for a fresh installation.
+3. For an offline update, choose the correct channel and click **Open offline update…**. Select the [signed V24 Beta 7 offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.7.zip) without extracting it. The full Windows builder ZIP is for a fresh installation.
 4. Review changes and confirm **Download & install…** or **Install update…**. V24 tries a smaller block patch for changed components when available. It verifies all resulting files against the signed inventory and falls back to full verified components if needed. V23 and offline installs use full changed components.
 5. From V24 Beta 2 onward, click **Restart & Launch New Version** after installing an update. Phoenix verifies the files again and waits for the new builder window before closing the old one. Reselect your inputs there. If you close Update Center, reopen it to find the update on the same channel. **Open folder** is still available.
-6. **Install performance patch & rebuild** is available for updates that change the engine. To choose the new Retro WFC option in Beta 6, open the updated builder and start the build from its main window.
+6. For field23, start the build from the updated **Kit V24 Beta 7** window so you can choose online or offline play. If a field23 check fails, verify the original PAL revision, the Retro Rewind 6.14.3 pack and LLVM 23.1.3. Try a new empty PC output folder before changing your SD card.
 
 7. **Versions** lists signed sibling installations and checks the selected folder before launch. Keep only the extracted release files there. Choose the entire compatible release. Switching versions leaves previous outputs and cards in place. Experimental is an opt-in channel. Use a separate output for untested changes.
 
@@ -78,7 +78,7 @@ Keep your game files, console keys, NAND dumps, saves and generated builds priva
 
 ### R5 compatibility
 
-**Keep WiiCompiled 0.9.14 or 0.9.15 installed.** If an older Phoenix builder asks you to switch to 0.2.36, update Phoenix and check for **Kit V24 Beta 6**. Select your WiiCompiled installation and click **Recheck**. You should see **R5 compatibility**. If you already use WiiCompiled 0.2.36, skip to [Build on your PC](#build-on-your-pc).
+**Keep WiiCompiled 0.9.14 or 0.9.15 installed.** If an older Phoenix builder asks you to switch to 0.2.36, update Phoenix and check for **Kit V24 Beta 7**. Select your WiiCompiled installation and click **Recheck**. You should see **R5 compatibility**. If you already use WiiCompiled 0.2.36, skip to [Build on your PC](#build-on-your-pc).
 
 Engine R5 uses the translator and some source files from WiiCompiled 0.2.36 alongside your installed files. When you click **Build** for the first time, choose one of these options.
 
@@ -94,14 +94,14 @@ Phoenix verifies the setup file’s SHA-256 checksum and reads the required file
 3. Under **Wii or vWii console files**, add console keys if needed. To import Miis and a save, select your own Wii `nand.bin` or vWii `slccmpt.bin` and the matching keys. Skip the import to use the Miis from your 3DS.
 4. Select **RetroRewind6** or its parent folder. Choose a dedicated **Output folder** on a local drive. Keep this folder separate from the input files.
 5. Check **System requirements**. After fixing a missing file or freeing up space, click **Recheck**. Click **Build** and follow the [R5 compatibility prompt](#r5-compatibility) if it appears.
-6. In **Retro WFC • V24 Beta 6**, choose **Yes** to include the PAL module or **No** to build for offline play. **Cancel** returns to the builder.
+6. In **Retro WFC • V24 Beta 7**, choose **Yes** to include the PAL module or **No** to build for offline play. **Cancel** returns to the builder.
 7. Wait for **Build complete**, then click **Open folder**.
 
 Keep `phoenix-build.json`, `phoenix-complete.json`, `SD-Card` and `work` together. Smart rebuild checks content, dependencies, compiler and previously generated objects. Compatible patches can reuse work even when the builder moves. An interrupted build must finish before an SD update. Choose an empty output for a different game or pack. Keep the output off the SD card and separate from any V22 installation.
 
 ## Retro WFC on PAL
 
-**Yes** downloads the [PAL module](https://rwfc.net/api/wfc/payload?g=RMCPD00) from `rwfc.net` for this build. Phoenix checks the 30,720-byte file against the Beta 6 SHA-256 checksum. WiiCompiled validates the module, and Phoenix checks that the online initialization and rating functions were included in the translation. The module becomes part of your private `boot.3dsx`.
+**Yes** downloads the [PAL module](https://rwfc.net/api/wfc/payload?g=RMCPD00) from `rwfc.net` for this build. Phoenix checks the 30,720-byte file against the Beta 7 SHA-256 checksum. WiiCompiled validates the module, and Phoenix checks that the online initialization and rating functions were included in the translation. The module becomes part of your private `boot.3dsx`.
 
 If the service changes the file, the build stops. Keep your working launcher and check [#releases](https://discord.com/channels/1586545971733598364/1586546497288405202) for a compatible version. You can also choose **No** to build for offline play. That build disables game networking even if your SD card still has online settings. To enable Retro WFC later, rebuild with **Yes** and update the launcher.
 
@@ -109,7 +109,7 @@ If the service changes the file, the build stops. Keep your working launcher and
 
 - If either file is missing on the card, copy it from the root of the completed online build's `SD-Card` folder to the card root.
 - A value of `1` in `wc-phoenix-net.txt` enables networking for an online build. If you previously turned it off, review that choice before changing it. Preserve custom host rules and compare them with a fresh online build if login fails.
-- Keep your own private profile. Check your displayed VR and BR after login and before racing. Stop if ratings are missing or incorrect. You can check the [Retro WFC Room Browser](https://rwfc.net/rooms) for a public room. Login worked on a New Nintendo 3DS. Local tests received VR and BR together for both new and returning test profiles. Matchmaking and rating updates after a public race still need verification.
+- Keep your own private profile. Check your displayed VR and BR after login and before racing. Stop if ratings are missing or incorrect. You can check the [Retro WFC Room Browser](https://rwfc.net/rooms) for a public room. Login worked on a New Nintendo 3DS with V24 Beta 6. Beta 7 still needs a hardware test. Local tests received VR and BR together for both new and returning test profiles. Matchmaking and rating updates after a public race still need verification.
 
 The [signed offline update](#update-center) installs the PC tools. It contains neither the PAL module nor the WiiCompiled compatibility setup. To include a verified local module without downloading it during the build, use [the command line](#command-line).
 
@@ -142,11 +142,11 @@ Retro Rewind keeps a separate save on the Wii SD card. If needed, back up your s
 **Phoenix will start whenever you power on the console.** This separate SD card action also updates changed installation files and replaces the root `boot.3dsx`. If you already have a working 178 MiB setup, you can skip it.
 
 1. Confirm you have a New 3DS, New 3DS XL or New 2DS XL with the standard Homebrew Launcher title installed and working. The PC cannot check the model or title. This option supports the [Luma3DS v13.5](https://github.com/LumaTeam/Luma3DS/releases/tag/v13.5) configuration format 3.16 with the default title and HOME Menu launch path. Phoenix leaves DSi autoboot, custom title takeovers and direct NS launch setups alone.
-2. Choose **SD card → Phoenix + Dev1 autoboot (New 3DS)**. Select your completed Beta 6 PC output and the existing card. If the game, pack, audio or bundle differs, review a full SD update first.
+2. Choose **SD card → Phoenix + Dev1 autoboot (New 3DS)**. Select your completed Beta 7 PC output and the existing card. If the game, pack, audio or bundle differs, review a full SD update first.
 3. Choose **Preview changes** and check the drive, file count and startup settings. **Apply changes…** asks for confirmation. Phoenix verifies the PC backup, updates changed files and installs the launcher before enabling autoboot. In `luma/config.ini`, it sets `autoboot_mode = 3ds` under `[boot]` and `autoboot_3ds_app_mem_type = 1` under `[autoboot]`. It leaves `boot.firm`, `use_dev_unitinfo` and other Luma settings unchanged.
 4. Save the backup path. Once verification finishes, eject the card safely and power on with the card inserted. Dev1 provides 178 MiB during autoboot. A regular launch from the HOME Menu still uses normal memory.
 
-**To undo the change**, use Beta 6 and choose **SD card → Restore from a PC backup**. Select the same card and the matching folder inside `SD-Backups`, preview the changes and confirm. This restores the launcher, affected files and startup settings from immediately before that update. Your current saves stay in place. If you copied Phoenix manually first, keep your separate original launcher backup. Older builders cannot read Dev1 backups.
+**To undo the change**, use Beta 7 and choose **SD card → Restore from a PC backup**. Select the same card and the matching folder inside `SD-Backups`, preview the changes and confirm. This restores the launcher, affected files and startup settings from immediately before that update. Your current saves stay in place. If you copied Phoenix manually first, keep your separate original launcher backup. Versions before V24 Beta 6 cannot read Dev1 backups.
 
 A firmware, configuration or file change after the backup can block automatic restore. Keep your original card backup for recovery.
 
