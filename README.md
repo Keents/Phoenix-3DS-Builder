@@ -1,11 +1,11 @@
 # Phoenix 3DS Builder
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.7-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 7 for Windows (ZIP)" width="500"></a>
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.8-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 8 for Windows (ZIP)" width="500"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.7-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.8-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
   <a href="SETUP.md#windows-tool-downloads">Tool downloads</a> &nbsp; · &nbsp;
   <a href="SETUP.md">Setup guide</a> &nbsp; · &nbsp;
   <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta">Release notes</a> &nbsp; · &nbsp;
@@ -16,7 +16,9 @@
 
 Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files.
 
-**V24 Beta 7 brings the field23 race optimizations to the Windows builder.** It adjusts texture uploads, drawing and CPU work for PAL RMCP01 revision 0. Choose [Retro WFC or offline play](SETUP.md#retro-wfc-on-pal) when you [rebuild your launcher](#updating-to-v24-beta-7). Your Dev1 settings can stay as they are. Frame rates vary by course. A steady 60 FPS on every track has not been verified.
+**V24 Beta 8 targets low frame rates in public Retro WFC VS races.** With one local driver and 1–11 online opponents, Phoenix can now draw on another CPU core during the race. When that core is available and the race qualifies, Phoenix skips at most three consecutive frames if it falls behind. Network timing and rating reporting stay the same.
+
+**[Rebuild your launcher](#updating-to-v24-beta-8) with [Retro WFC](SETUP.md#retro-wfc-on-pal) enabled and update `boot.3dsx` on your SD card.** You can keep your working Dev1 settings. Two public races on Beta 7 averaged 8.25 and 8.65 FPS. We have no hardware frame rates for Beta 8 yet.
 
 V24 needs the New 3DS **178 MiB** memory layout. Keep your working setup or review [optional Dev1 autoboot](SETUP.md#optional-dev1-autoboot-on-new-3ds) to start Phoenix at power-on. This changes how the console starts and replaces the root launcher. See [the Luma3DS photo guide for SELECT + POWER, 3DS autoboot and optional Clock+L2](SETUP.md#luma3ds-configuration).
 
@@ -52,25 +54,25 @@ For your first build, follow the [Windows setup checklist](SETUP.md#before-you-b
 
 ![Phoenix 3DS Builder showing WiiCompiled detection and R5 compatibility under System requirements](docs/update-center.png)
 
-## Updating to V24 Beta 7
+## Updating to V24 Beta 8
 
 **Is Update Center disabled?** Download the full **Windows ZIP** above and extract it to a new folder. Run `WiiCompiler ARM 11.exe` there. This also works if your old builder cannot find Python.
 
 1. If Update Center opens, choose **Beta → Check GitHub → Download & install…**.
-2. In **V24 Beta 2, 3, 4, 5 or 6**, click **Restart & Launch New Version**. In **V23 Beta 2** or **V24 Beta 1**, click **Open folder** and run `WiiCompiler ARM 11.exe` in the new folder.
-3. Open **Kit V24 Beta 7** (Windows builder **24.0.6**). Select your PAL game, Retro Rewind 6.14.3 and the existing PC output folder. Leave **Smart rebuild** checked. Click **Build**, select your [Retro WFC option](SETUP.md#retro-wfc-on-pal) and wait for **Build complete**.
+2. In **V24 Beta 2 through 7**, click **Restart & Launch New Version**. In **V23 Beta 2** or **V24 Beta 1**, click **Open folder** and run `WiiCompiler ARM 11.exe` in the new folder.
+3. Open **Kit V24 Beta 8** (Windows builder **24.0.7**). Select your PAL game, Retro Rewind 6.14.3 and the existing PC output folder. Leave **Smart rebuild** checked. Click **Build**, select your [Retro WFC option](SETUP.md#retro-wfc-on-pal) and wait for **Build complete**.
 4. Back up your card. For a matching PAL 6.14.3 installation with working Dev1 settings, use **SD card → Performance only · boot.3dsx** to [update the root launcher](SETUP.md#updating-an-existing-sd-card). If you chose Retro WFC, [check the two network files](SETUP.md#retro-wfc-on-pal) separately. The SD updater preserves your settings.
 
-**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.7.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
+**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.8.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
 
 You can verify either ZIP against the [SHA-256 checksums for the current beta](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/SHA256SUMS.txt).
 
 **Coming from V23?** Rebuild from your own files for engine R5. Review the [full SD update](SETUP.md#updating-an-existing-sd-card) if game files have changed. **Versions** lets you verify and open a previous installation.
 
-**Testing online?** Retro WFC login worked on a New Nintendo 3DS with V24 Beta 6. Beta 7 still needs a hardware test. Check your VR and BR in the [Room Browser](https://rwfc.net/rooms) before racing. Stop if your ratings are missing or incorrect. Matchmaking and rating updates after a public race still need verification.
+**Testing online?** If you used a test build, check for [custom drawing settings](SETUP.md#public-vs-performance-in-beta-8). Verify your VR and BR in the [Room Browser](https://rwfc.net/rooms) before racing. Stop if your ratings are missing or incorrect. If you see stutter, note the course, driver count and when it happens.
 
 ## Beta feedback
 
-[Report an issue](https://github.com/Keents/Phoenix-3DS-Builder/issues/new/choose) with your release, hardware model, game mode, track, driver count and steps to reproduce it. Please remove private paths and identifiers. Never attach keys, NAND dumps, saves, game files or generated builds. Performance varies on hardware. A sustained 60 FPS has not been verified.
+[Report an issue](https://github.com/Keents/Phoenix-3DS-Builder/issues/new/choose) with your release, hardware model, game mode, track, driver count and steps to reproduce it. Please remove private paths and identifiers. Never attach keys, NAND dumps, saves, game files or generated builds.
 
 This independent fan project includes no game image, mod pack or personal console data. See [third-party notices](credits/THIRD-PARTY-NOTICES.md).
