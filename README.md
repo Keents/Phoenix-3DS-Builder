@@ -1,11 +1,11 @@
 # Phoenix 3DS Builder
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.11-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 11 for Windows (ZIP)" width="500"></a>
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.12-English.zip"><img src="docs/download-builder-v24.svg" alt="Download Phoenix 3DS Builder V24 Beta 12 for Windows (ZIP)" width="500"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.11-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/WiiCompiler-ARM11-24.0.0-beta.12-English.zip"><strong>Windows ZIP</strong></a> &nbsp; · &nbsp;
   <a href="SETUP.md#windows-tool-downloads">Tool downloads</a> &nbsp; · &nbsp;
   <a href="SETUP.md">Setup guide</a> &nbsp; · &nbsp;
   <a href="https://github.com/Keents/Phoenix-3DS-Builder/releases/tag/phoenix-beta">Release notes</a> &nbsp; · &nbsp;
@@ -16,13 +16,13 @@
 
 Phoenix builds a New Nintendo 3DS application on your PC from your own **Mario Kart Wii** disc and **Retro Rewind** files.
 
-**V24 Beta 11 brings a new engine, R6.** It contains the performance work of the private Phoenix test builds. Drawing, sound, effects and parts of the scene and kart calculations run on the second and third core. Late pictures are left out before their calculation starts, and the race keeps its 60 steps per second. Lightning bolts no longer stall the drawing, and karts stay visible after a bolt in online races.
+**V24 Beta 12 opens online play without a held button.** Earlier builds connected you to other players only if you held **R** while Phoenix started. The performance work of Beta 11 is included. Drawing, sound, effects and parts of the scene and kart calculations run on the second and third core. Late pictures are left out before their calculation starts, and the race keeps its 60 steps per second. Lightning bolts no longer stall the drawing, and karts stay visible after a bolt in online races.
 
-**[Rebuild your launcher](#updating-to-v24-beta-11) with [Retro WFC](SETUP.md#retro-wfc-on-pal) enabled and update `boot.3dsx` on your SD card.** You can keep your working Dev1 settings. The engine just before Beta 11 ran at about 50 to 53 pictures per second in three online races with eight and nine drivers on a New 3DS. Frame rates vary by course and room. Console results for the exact Beta 11 engine are pending.
+**[Rebuild your launcher](#updating-to-v24-beta-12) with [Retro WFC](SETUP.md#retro-wfc-on-pal) enabled and update `boot.3dsx` on your SD card.** You can keep your working Dev1 settings. An earlier engine with the same drawing work ran at about 50 to 53 pictures per second in three online races with eight and nine drivers on a New 3DS. Frame rates vary by course and room. Race results from a console are pending for Beta 12.
 
 V24 needs the New 3DS **178 MiB** memory layout. Keep your working setup or review [optional Dev1 autoboot](SETUP.md#optional-dev1-autoboot-on-new-3ds) to start Phoenix at power-on. This changes how the console starts and replaces the root launcher. See [the Luma3DS photo guide for SELECT + POWER, 3DS autoboot and optional Clock+L2](SETUP.md#luma3ds-configuration).
 
-**Keep WiiCompiled 0.9.14 or 0.9.15 installed.** The first build with either version needs a [one-time download or local setup file](SETUP.md#r5-compatibility) for engine R6. WiiCompiled 0.2.36 still works directly.
+**Keep WiiCompiled 0.9.14 or 0.9.15 installed.** The first build with either version needs a [one-time download or local setup file](SETUP.md#r5-compatibility) for engine R7. WiiCompiled 0.2.36 still works directly.
 
 Phoenix and WheelWizard can be on different local drives. If Phoenix misses your copy, click **System requirements → Choose WiiCompiled…**, select your WheelWizard data folder or its `Recomp\Install` folder, then click **Recheck**.
 
@@ -54,22 +54,22 @@ For your first build, follow the [Windows setup checklist](SETUP.md#before-you-b
 
 ![Phoenix 3DS Builder showing WiiCompiled detection and R5 compatibility under System requirements](docs/update-center.png)
 
-## Updating to V24 Beta 11
+## Updating to V24 Beta 12
 
 **Is Update Center disabled?** Download the full **Windows ZIP** above and extract it to a new folder. Run `WiiCompiler ARM 11.exe` there. This also works if your old builder cannot find Python.
 
 1. If Update Center opens, choose **Beta → Check GitHub → Download & install…**.
-2. In **V24 Beta 2 through 8**, click **Restart & Launch New Version**. In **V23 Beta 2** or **V24 Beta 1**, click **Open folder** and run `WiiCompiler ARM 11.exe` in the new folder.
-3. Open **Kit V24 Beta 11** (Windows builder **24.0.11**). Select your PAL game, Retro Rewind 6.14.3 and the existing PC output folder. Leave **Smart rebuild** checked. Click **Build**, select your [Retro WFC option](SETUP.md#retro-wfc-on-pal) and wait for **Build complete**.
+2. In **V24 Beta 2 through 11**, click **Restart & Launch New Version**. In **V23 Beta 2** or **V24 Beta 1**, click **Open folder** and run `WiiCompiler ARM 11.exe` in the new folder.
+3. Open **Kit V24 Beta 12** (Windows builder **24.0.12**). Select your PAL game, Retro Rewind 6.14.3 and the existing PC output folder. Leave **Smart rebuild** checked. Click **Build**, select your [Retro WFC option](SETUP.md#retro-wfc-on-pal) and wait for **Build complete**.
 4. Back up your card. For a matching PAL 6.14.3 installation with working Dev1 settings, use **SD card → Performance only · boot.3dsx** to [update the root launcher](SETUP.md#updating-an-existing-sd-card). If you chose Retro WFC, [check the two network files](SETUP.md#retro-wfc-on-pal) separately. The SD updater preserves your settings.
 
-**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.11.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
+**Offline update** — Keep the [signed offline ZIP](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/Phoenix-Offline-Update-24.0.0-beta.12.zip) compressed. In step 1, choose **Open offline update… → Install update…** instead.
 
 You can verify either ZIP against the [SHA-256 checksums for the current beta](https://github.com/Keents/Phoenix-3DS-Builder/releases/download/phoenix-beta/SHA256SUMS.txt).
 
-**Coming from V23?** Rebuild from your own files for engine R6. Review the [full SD update](SETUP.md#updating-an-existing-sd-card) if game files have changed. **Versions** lets you verify and open a previous installation.
+**Coming from V23?** Rebuild from your own files for engine R7. Review the [full SD update](SETUP.md#updating-an-existing-sd-card) if game files have changed. **Versions** lets you verify and open a previous installation.
 
-**Testing online?** If you used a test build, check for [custom drawing settings](SETUP.md#race-performance-in-beta-11). Verify your VR and BR in the [Room Browser](https://rwfc.net/rooms) before racing. Stop if your ratings are missing or incorrect. If you see stutter, note the course, driver count and when it happens.
+**Testing online?** If you used a test build, check for [custom drawing settings](SETUP.md#race-performance-in-beta-12). Verify your VR and BR in the [Room Browser](https://rwfc.net/rooms) before racing. Stop if your ratings are missing or incorrect. If you see stutter, note the course, driver count and when it happens.
 
 ## Beta feedback
 
